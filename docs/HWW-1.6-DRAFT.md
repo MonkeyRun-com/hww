@@ -223,6 +223,53 @@ No repeated work, no context about "what did I do last time?"
 
 ---
 
+---
+
+## §9 — Hybrid Harness Workflow (NEW)
+
+### §9.1 The Harness Insight
+
+The model is not the moat — the harness is. Research from the AI Engineer
+Summit (Jan 2026) showed the same Claude model scoring 78% on a benchmark
+inside Claude Code's harness vs 42% inside a different harness. Same weights,
+same training. The execution environment, memory, tools, and coordination
+layer is what compounds over time.
+
+MonkeyRun's harness: OpenClaw + skills + memory files + CONVENTIONS.md +
+agent roles. This is an architectural commitment, not a tool preference.
+
+### §9.2 Claude + Codex: Complementary, Not Interchangeable
+
+Validated pattern from practitioners (Calvin French Owen, AI Engineer Summit):
+
+| Role | Tool | Rationale |
+|------|------|-----------|
+| Planning, orchestration, codebase understanding | Claude Code / Jared | Deep context, sub-agent delegation, memory |
+| Implementation, parallel tasks, bug reduction | Codex | Isolated sandboxes, cleaner code, fewer bugs |
+| Quality gate | Codex reviews Claude output | Catches mistakes Claude misses |
+
+### §9.3 Quality Gate Step (add to Sprint Close)
+
+After a Claude Code implementation sprint, optionally run a Codex review pass:
+- Codex reads the diff
+- Flags potential bugs or drift
+- Opens targeted PRs or posts findings to the agent's channel
+
+This is especially valuable for:
+- Security-sensitive code (Halo auth, API endpoints)
+- Complex business logic
+- Anything shipping to production
+
+### §9.4 Lock-in Awareness
+
+Each layer of harness automation (skills, CONVENTIONS.md, agent assignments,
+COO coordination files) deepens architectural commitment. This is a feature,
+not a bug — compounding is the point. But agents and humans should know:
+switching harnesses means rebuilding the automation stack, not just
+learning new commands. Treat harness decisions as architectural commitments.
+
+---
+
 ## Changelog
 
 - **HWW-1.5 → 1.6:** Added §5 Context Management (fresh subagents, aggressive
